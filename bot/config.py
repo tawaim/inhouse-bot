@@ -28,6 +28,8 @@ class Config:
     admin_role_name: str
     database_url: str
     timezone: str
+    # Besides League Admin, this role may run /match-channels and /clear-match-channels.
+    commentator_admin_role_name: str = "Commentator Admin"
 
     @classmethod
     def load(cls) -> "Config":
@@ -45,6 +47,9 @@ class Config:
                 "DATABASE_URL", "sqlite+aiosqlite:///./data/inhouse.db"
             ),
             timezone=os.getenv("TZ", "America/New_York"),
+            commentator_admin_role_name=os.getenv(
+                "COMMENTATOR_ADMIN_ROLE_NAME", "Commentator Admin"
+            ),
         )
 
 

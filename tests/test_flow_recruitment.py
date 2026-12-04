@@ -688,3 +688,28 @@ async def test_defaults_use_the_most_recent_playing_signup_and_survive_not_playi
     await RsvpView().playing.callback(ix)
     su = {s.discord_id: s for s in await world.signups(third.id)}
     assert su[player.id].status == "playing" and su[player.id].roles == "BOT,JUNGLE"
+
+
+@flow
+async def test_commentator_admin_can_build_and_clear_match_channels(world):
+    """Only League Admin could run /match-channels and /clear-match-channels."""
+    players, session = await _filled_session(world)
+    await world.close(session.id)
+    await world.pick(0)
+    match = (await world.matches(session.id))[0]
+    category = await world.add_match_category()
+    caster = world.add_member(50, "caster", roles=("Commentator Admin",))
+
+    built = await world.run(world.admin_cog.match_channels, user=caster, match_id=match.id)
+    assert "team channels ready" in built.text
+    assert sorted(c.name for c in category.text_channels) == ["lo-gang", "team-10"]
+
+    cleared = await world.run(world.admin_cog.clear_match_channels, user=caster)
+    assert "only" not in cleared.text
+    assert category.text_channels == []
+
+    # Everyone else is still turned away.
+    for cmd in (world.admin_cog.match_channels, world.admin_cog.clear_match_channels):
+        kwargs = {"match_id": match.id} if cmd is world.admin_cog.match_channels else {}
+        denied = await world.run(cmd, user=world.rando, **kwargs)
+        assert "League Admin or Commentator Admin only" in denied.text

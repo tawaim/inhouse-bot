@@ -106,6 +106,14 @@ class AdminCog(commands.Cog):
             return False
         return any(r.name == self.config.admin_role_name for r in interaction.user.roles)
 
+    async def _can_manage_match_channels(self, interaction: discord.Interaction) -> bool:
+        """League Admin, or the commentator admin role: /match-channels and
+        /clear-match-channels only."""
+        if not isinstance(interaction.user, discord.Member):
+            return False
+        allowed = {self.config.admin_role_name, self.config.commentator_admin_role_name}
+        return any(r.name in allowed for r in interaction.user.roles)
+
     @app_commands.command(name="set-channel", description="(admin) Configure which channel the bot posts to.")
     @app_commands.describe(
         purpose="Which type of channel to configure",
@@ -398,7 +406,7 @@ class AdminCog(commands.Cog):
 
     @app_commands.command(
         name="match-channels",
-        description="(admin) Create private per-team roles + channels from a match ID or a roster screenshot.",
+        description="(admin/commentator admin) Create per-team roles + channels from a match ID or roster screenshot.",
     )
     @app_commands.describe(
         match_id="The match ID to build team channels for",
@@ -410,8 +418,10 @@ class AdminCog(commands.Cog):
         match_id: Optional[int] = None,
         screenshot: Optional[discord.Attachment] = None,
     ):
-        if not await self._is_admin(interaction):
-            await interaction.response.send_message("League Admin only.", ephemeral=True)
+        if not await self._can_manage_match_channels(interaction):
+            await interaction.response.send_message(
+                f"League Admin or {self.config.commentator_admin_role_name} only.", ephemeral=True
+            )
             return
         if (match_id is None) == (screenshot is None):
             await interaction.response.send_message(
@@ -488,11 +498,13 @@ class AdminCog(commands.Cog):
 
     @app_commands.command(
         name="clear-match-channels",
-        description="(admin) Delete the per-team channels and strip the team roles from members.",
+        description="(admin/commentator admin) Delete the per-team channels and strip the team roles from members.",
     )
     async def clear_match_channels(self, interaction: discord.Interaction):
-        if not await self._is_admin(interaction):
-            await interaction.response.send_message("League Admin only.", ephemeral=True)
+        if not await self._can_manage_match_channels(interaction):
+            await interaction.response.send_message(
+                f"League Admin or {self.config.commentator_admin_role_name} only.", ephemeral=True
+            )
             return
         await interaction.response.defer(ephemeral=True)
         guild = interaction.guild

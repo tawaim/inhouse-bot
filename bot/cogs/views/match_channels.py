@@ -19,7 +19,7 @@ class _ScreenshotChannelsConfirmView(discord.ui.View):
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.author_id:
             await interaction.response.send_message(
-                "Only the admin who ran the command can confirm.", ephemeral=True
+                "Only the person who ran the command can confirm.", ephemeral=True
             )
             return False
         return True

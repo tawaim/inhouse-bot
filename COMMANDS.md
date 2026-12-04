@@ -190,7 +190,7 @@ Sets the Discord **category** under which `/match-channels` creates the per-team
 
 The bot warns immediately if it's missing **Manage Channels** / **Manage Roles** (both are required for `/match-channels`), and its own role must sit **above** the team roles to assign them.
 
-### `/match-channels [match_id] [screenshot]` (admin)
+### `/match-channels [match_id] [screenshot]` (admin or Commentator Admin)
 
 Creates the two per-team private comms for a match:
 - A Discord **role** per team — `lo gang` (team 1) and `team 10` (team 2) — reused if it already exists. The matching **channels** use the hyphenated form (`lo-gang` / `team-10`) since Discord channel names can't contain spaces.
@@ -203,7 +203,7 @@ Creates the two per-team private comms for a match:
 
 Requires a category set via `/set-match-category` first. Idempotent: re-running reuses existing roles/channels and refreshes their permissions.
 
-### `/clear-match-channels` (admin)
+### `/clear-match-channels` (admin or Commentator Admin)
 
 Deletes the `lo-gang` / `team-10` private channels and **strips the `lo gang` / `team 10` roles from every member** (the roles themselves are kept for reuse). It pulls the full member list from the API so it works even on a cold cache, runs channel-deletion and role-stripping as independent steps, and reports if it can't remove a role (e.g. the bot's role needs to sit above it). Run this between matches to tear down the previous game's comms.
 

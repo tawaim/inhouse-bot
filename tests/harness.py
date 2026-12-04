@@ -184,6 +184,7 @@ class FakeRole:
         self.id = id if id is not None else next(_ids)
         self.name = name
         self.mention = f"<@&{self.id}>"
+        self.members: list = []
 
 
 class FakeDM(_Sendable):
@@ -255,6 +256,10 @@ class FakeGuild:
 
     async def chunk(self, **kwargs):
         return list(self.members.values())
+
+    async def fetch_members(self, **kwargs):
+        for m in list(self.members.values()):
+            yield m
 
     def get_channel(self, cid):
         return self.channels.get(cid)
