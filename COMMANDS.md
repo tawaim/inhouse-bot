@@ -237,7 +237,7 @@ For each name it tries, in order:
 
 It replies (ephemerally) with the rewritten block to copy into `/manual-match`, plus notes for anything ambiguous, guessed, or unmatched. **Confident exact matches are saved as aliases automatically**, so they're instant next time. Only linked-and-approved players are candidates (they're the only ones valid in a match).
 
-### `/set-alias <member> <alias>` (admin)
+### `/set-alias <member> <alias>` (admin or Commentator Admin)
 
 Teach the bot that a name maps to a Discord member — e.g. `/set-alias member:@RobertX alias:Robo`. Use this to fix the ambiguous/guessed/unmatched names `/resolve-names` flags. Re-running with an existing alias re-points it.
 

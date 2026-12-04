@@ -713,3 +713,18 @@ async def test_commentator_admin_can_build_and_clear_match_channels(world):
         kwargs = {"match_id": match.id} if cmd is world.admin_cog.match_channels else {}
         denied = await world.run(cmd, user=world.rando, **kwargs)
         assert "League Admin or Commentator Admin only" in denied.text
+
+
+@flow
+async def test_commentator_admin_can_set_an_alias(world):
+    """Only League Admin could fix a name the screenshot reader got wrong."""
+    players = await world.add_players(2)
+    caster = world.add_member(50, "caster", roles=("Commentator Admin",))
+
+    done = await world.run(world.admin_cog.set_alias, user=caster, member=players[0], alias="Robo")
+    assert "Added alias" in done.text
+    assert await world.aliases() == {"robo": players[0].id}
+
+    denied = await world.run(world.admin_cog.set_alias, user=world.rando, member=players[1], alias="Robo")
+    assert "League Admin or Commentator Admin only" in denied.text
+    assert await world.aliases() == {"robo": players[0].id}

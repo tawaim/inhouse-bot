@@ -28,7 +28,7 @@ class Config:
     admin_role_name: str
     database_url: str
     timezone: str
-    # Besides League Admin, this role may run /match-channels and /clear-match-channels.
+    # Besides League Admin, this role may run /match-channels, /clear-match-channels and /set-alias.
     commentator_admin_role_name: str = "Commentator Admin"
 
     @classmethod
