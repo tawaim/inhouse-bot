@@ -111,8 +111,9 @@ class AdminCog(commands.Cog):
         /clear-match-channels only."""
         if not isinstance(interaction.user, discord.Member):
             return False
-        allowed = {self.config.admin_role_name, self.config.commentator_admin_role_name}
-        return any(r.name in allowed for r in interaction.user.roles)
+        # Case-insensitive: Discord role names are typed by hand.
+        allowed = {self.config.admin_role_name.casefold(), self.config.commentator_admin_role_name.casefold()}
+        return any(r.name.casefold() in allowed for r in interaction.user.roles)
 
     @app_commands.command(name="set-channel", description="(admin) Configure which channel the bot posts to.")
     @app_commands.describe(

@@ -29,7 +29,7 @@ class Config:
     database_url: str
     timezone: str
     # Besides League Admin, this role may run /match-channels, /clear-match-channels and /set-alias.
-    commentator_admin_role_name: str = "Commentator Admin"
+    commentator_admin_role_name: str = "commentator admin"
 
     @classmethod
     def load(cls) -> "Config":
@@ -48,7 +48,7 @@ class Config:
             ),
             timezone=os.getenv("TZ", "America/New_York"),
             commentator_admin_role_name=os.getenv(
-                "COMMENTATOR_ADMIN_ROLE_NAME", "Commentator Admin"
+                "COMMENTATOR_ADMIN_ROLE_NAME", "commentator admin"
             ),
         )
 

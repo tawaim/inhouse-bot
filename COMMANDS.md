@@ -190,7 +190,7 @@ Sets the Discord **category** under which `/match-channels` creates the per-team
 
 The bot warns immediately if it's missing **Manage Channels** / **Manage Roles** (both are required for `/match-channels`), and its own role must sit **above** the team roles to assign them.
 
-### `/match-channels [match_id] [screenshot]` (admin or Commentator Admin)
+### `/match-channels [match_id] [screenshot]` (admin or commentator admin)
 
 Creates the two per-team private comms for a match:
 - A Discord **role** per team — `lo gang` (team 1) and `team 10` (team 2) — reused if it already exists. The matching **channels** use the hyphenated form (`lo-gang` / `team-10`) since Discord channel names can't contain spaces.
@@ -203,7 +203,7 @@ Creates the two per-team private comms for a match:
 
 Requires a category set via `/set-match-category` first. Idempotent: re-running reuses existing roles/channels and refreshes their permissions.
 
-### `/clear-match-channels` (admin or Commentator Admin)
+### `/clear-match-channels` (admin or commentator admin)
 
 Deletes the `lo-gang` / `team-10` private channels and **strips the `lo gang` / `team 10` roles from every member** (the roles themselves are kept for reuse). It pulls the full member list from the API so it works even on a cold cache, runs channel-deletion and role-stripping as independent steps, and reports if it can't remove a role (e.g. the bot's role needs to sit above it). Run this between matches to tear down the previous game's comms.
 
@@ -237,7 +237,7 @@ For each name it tries, in order:
 
 It replies (ephemerally) with the rewritten block to copy into `/manual-match`, plus notes for anything ambiguous, guessed, or unmatched. **Confident exact matches are saved as aliases automatically**, so they're instant next time. Only linked-and-approved players are candidates (they're the only ones valid in a match).
 
-### `/set-alias <member> <alias>` (admin or Commentator Admin)
+### `/set-alias <member> <alias>` (admin or commentator admin)
 
 Teach the bot that a name maps to a Discord member — e.g. `/set-alias member:@RobertX alias:Robo`. Use this to fix the ambiguous/guessed/unmatched names `/resolve-names` flags. Re-running with an existing alias re-points it.
 
